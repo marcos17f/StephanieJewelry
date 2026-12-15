@@ -26,6 +26,9 @@
 4. Handle de coleção/produto inexistente: página 404, não erro 500.
 5. Carrinho com item que ficou esgotado: bloqueia o checkout e avisa.
 
+## Imagens
+Fonte: `C:\Users\okiss\Downloads\instagram\stephaniejewelry` (89 JPG e 52 MP4, ~312 MB). Só leitura: nunca alterar a pasta original. Na etapa 2, copiar as fotos escolhidas para `public/media/` convertidas para WebP (largura máx. 1200 px) e usar nos dados de exemplo e no banner. Vídeos ficam de fora do v1 (peso). São fotos do Instagram, não fotos de catálogo: os nomes e preços dos produtos continuam sendo de exemplo até a Shopify.
+
 ## Estrutura de arquivos
 - `src/lib/shop/types.ts` tipos; `index.ts` adaptador; `sample.ts` modo exemplo; `shopify.ts` modo Storefront; `query.ts` filtro/ordenação.
 - `src/data/sample-products.ts`, `src/data/menu.ts`, `src/data/site.ts` (avisos, pagamentos, textos).
