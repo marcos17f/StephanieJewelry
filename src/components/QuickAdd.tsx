@@ -13,7 +13,7 @@ export function QuickAdd({ product: p }: { product: Product }) {
       type="button"
       onClick={() => add({ variantId: v.id, productHandle: p.handle, title: p.title, price, image: p.images[0]?.url, available: true })}
       aria-label={`Adicionar ${p.title} ao carrinho`}
-      className="btn btn-ghost mt-3 w-full px-3 py-2 text-xs uppercase tracking-widest"
+      className="btn btn-ghost mt-2 w-full rounded-full px-3 py-2.5 text-xs uppercase tracking-widest"
     >
       Adicionar
     </button>

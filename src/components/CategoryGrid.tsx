@@ -16,7 +16,7 @@ export function CategoryGrid() {
       {items.map((m) => (
         <li key={m.handle}>
           <Link href={m.href} className="group block">
-            <div className="relative aspect-square overflow-hidden bg-beige">
+            <div className="relative aspect-square overflow-hidden rounded-[28px] bg-beige">
               {photo[m.handle] ? (
                 <Image src={`/media/i${photo[m.handle]}.webp`} alt="" fill sizes="(min-width:1024px) 18vw, 45vw" className="object-cover transition duration-500 group-hover:scale-105" />
               ) : (
