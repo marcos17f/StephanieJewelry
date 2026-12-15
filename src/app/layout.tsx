@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="pt-BR" className={`${cormorant.variable} ${jost.variable}`}>
-      <body className="min-h-screen">
+      <body id="topo" className="min-h-screen">
         <CartProvider>
           <Announcement />
           <Header />
