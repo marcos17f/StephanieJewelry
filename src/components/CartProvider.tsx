@@ -22,6 +22,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     try {
       dispatch({ type: "load", lines: parseStored(localStorage.getItem(KEY)) });
     } catch {}
+    // Ler o localStorage só é possível no navegador, depois da hidratação.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setReady(true);
   }, []);
 
