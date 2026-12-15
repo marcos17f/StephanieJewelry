@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Stephanie Jewelry
 
-## Getting Started
+Loja em Next.js (App Router), TypeScript e Tailwind, com a Shopify como back-end (Storefront API) e checkout da Shopify.
 
-First, run the development server:
+## Rodar
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000 (use -- -p 3450 para outra porta)
+npm test         # testes (Vitest)
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Modo exemplo x Shopify
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Sem credenciais o site usa `src/data/sample-products.ts` (nomes e preços de exemplo, fotos do Instagram em `public/media`).
+Para ligar a Shopify, copie `.env.example` para `.env.local` e preencha:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+SHOPIFY_STORE_DOMAIN=sua-loja.myshopify.com
+SHOPIFY_STOREFRONT_TOKEN=token-da-storefront-api
+```
 
-## Learn More
+Nunca coloque chaves no código. Na Shopify:
 
-To learn more about Next.js, take a look at the following resources:
+- Crie coleções com os mesmos `handle` do menu (`src/data/menu.ts`): `aneis`, `colares`, `colares-rivieras`, `chokers`, `braceletes`, `pulseiras`, `brincos`, `infantis`, `relogios-inspiracao`, `piercing-fake`, `correntes-masculinas`, `pulseiras-masculinas`, `brincos-masculinos`, `cosmeticos-brasileiros`, `biquinis-anami`.
+- Páginas `sobre-nos` e `contato`; as políticas (envio, reembolso, privacidade) vêm das configurações da loja.
+- "Lançamentos" usa os produtos mais recentes e "Mais vendidos" usa a ordenação por vendas.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Pendências da cliente
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Logo original (hoje `public/media/logo.png`, extraído do Instagram), texto do aviso de prazo das joias finas, preço do piercing fake, credenciais da Shopify e fotos de catálogo.

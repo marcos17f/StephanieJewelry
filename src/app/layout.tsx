@@ -3,6 +3,7 @@ import { Cormorant_Garamond, Jost } from "next/font/google";
 import "./globals.css";
 import { Announcement } from "@/components/Announcement";
 import { Header } from "@/components/Header";
+import { CartProvider } from "@/components/CartProvider";
 import { Footer } from "@/components/Footer";
 
 const cormorant = Cormorant_Garamond({
@@ -21,10 +22,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="pt-BR" className={`${cormorant.variable} ${jost.variable}`}>
       <body className="min-h-screen">
-        <Announcement />
-        <Header />
-        <main>{children}</main>
-        <Footer />
+        <CartProvider>
+          <Announcement />
+          <Header />
+          <main>{children}</main>
+          <Footer />
+        </CartProvider>
       </body>
     </html>
   );

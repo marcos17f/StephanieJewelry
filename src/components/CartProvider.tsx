@@ -1,0 +1,53 @@
+"use client";
+import { createContext, useContext, useEffect, useMemo, useReducer, useState } from "react";
+import { cartReducer, cartTotal, parseStored, type Line } from "@/lib/cart";
+
+const KEY = "stephanie-cart";
+
+type Ctx = {
+  lines: Line[];
+  count: number;
+  total: number;
+  add: (l: Omit<Line, "quantity">) => void;
+  remove: (variantId: string) => void;
+  setQty: (variantId: string, quantity: number) => void;
+};
+const CartCtx = createContext<Ctx | null>(null);
+
+export function CartProvider({ children }: { children: React.ReactNode }) {
+  const [lines, dispatch] = useReducer(cartReducer, []);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    try {
+      dispatch({ type: "load", lines: parseStored(localStorage.getItem(KEY)) });
+    } catch {}
+    setReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (!ready) return; // só grava depois de ler o que estava salvo
+    try {
+      localStorage.setItem(KEY, JSON.stringify(lines));
+    } catch {}
+  }, [lines, ready]);
+
+  const value = useMemo<Ctx>(
+    () => ({
+      lines,
+      count: lines.reduce((s, l) => s + l.quantity, 0),
+      total: cartTotal(lines),
+      add: (line) => dispatch({ type: "add", line }),
+      remove: (variantId) => dispatch({ type: "remove", variantId }),
+      setQty: (variantId, quantity) => dispatch({ type: "qty", variantId, quantity }),
+    }),
+    [lines],
+  );
+  return <CartCtx.Provider value={value}>{children}</CartCtx.Provider>;
+}
+
+export function useCart() {
+  const c = useContext(CartCtx);
+  if (!c) throw new Error("useCart fora do CartProvider");
+  return c;
+}
