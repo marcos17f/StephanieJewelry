@@ -8,7 +8,10 @@ type Ctx = {
   lines: Line[];
   count: number;
   total: number;
-  add: (l: Omit<Line, "quantity">) => void;
+  open: boolean;
+  openCart: () => void;
+  closeCart: () => void;
+  add: (l: Omit<Line, "quantity">, quantity?: number) => void;
   remove: (variantId: string) => void;
   setQty: (variantId: string, quantity: number) => void;
 };
@@ -17,6 +20,7 @@ const CartCtx = createContext<Ctx | null>(null);
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [lines, dispatch] = useReducer(cartReducer, []);
   const [ready, setReady] = useState(false);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     try {
@@ -39,11 +43,17 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       lines,
       count: lines.reduce((s, l) => s + l.quantity, 0),
       total: cartTotal(lines),
-      add: (line) => dispatch({ type: "add", line }),
+      open,
+      openCart: () => setOpen(true),
+      closeCart: () => setOpen(false),
+      add: (line, quantity) => {
+        dispatch({ type: "add", line, quantity });
+        setOpen(true);
+      },
       remove: (variantId) => dispatch({ type: "remove", variantId }),
       setQty: (variantId, quantity) => dispatch({ type: "qty", variantId, quantity }),
     }),
-    [lines],
+    [lines, open],
   );
   return <CartCtx.Provider value={value}>{children}</CartCtx.Provider>;
 }

@@ -20,7 +20,7 @@ export function NewsletterForm() {
         >
           <label htmlFor="nl-email" className="sr-only">E-mail</label>
           <input id="nl-email" type="email" required placeholder="seu@email.com" className="flex-1 border border-ink/30 bg-cream px-4 py-3" />
-          <button className="bg-ink px-6 py-3 text-sm tracking-wide text-cream hover:bg-gold">Cadastrar</button>
+          <button className="btn btn-solid px-6 py-3 text-sm tracking-wide">Cadastrar</button>
         </form>
       )}
     </section>

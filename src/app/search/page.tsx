@@ -15,7 +15,7 @@ export default async function SearchPage({ searchParams }: PageProps<"/search">)
       <form role="search" method="get" className="mt-6 flex max-w-xl gap-3">
         <label htmlFor="q" className="sr-only">O que você procura?</label>
         <input id="q" name="q" defaultValue={q} placeholder="Anéis, colares, relógios..." className="flex-1 border border-ink/30 bg-cream px-4 py-3" />
-        <button className="bg-ink px-6 py-3 text-sm text-cream hover:bg-gold">Buscar</button>
+        <button className="btn btn-solid px-6 py-3 text-sm">Buscar</button>
       </form>
       <div className="mt-10">
         {!q.trim() ? (

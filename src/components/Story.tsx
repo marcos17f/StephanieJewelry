@@ -11,7 +11,7 @@ export function Story() {
         <h2 className="font-serif text-4xl sm:text-5xl">Nossa história</h2>
         <p className="mt-5">Somos apaixonadas por joias. Cada peça é escolhida com qualidade e carinho para quem compra, do primeiro contato ao pós-venda.</p>
         <p className="mt-4 font-serif text-2xl text-gold">Obrigada por fazer parte da nossa história.</p>
-        <Link href="/pages/sobre-nos" className="mt-6 inline-block border border-ink px-6 py-3 text-sm hover:border-gold hover:text-gold">Sobre nós</Link>
+        <Link href="/pages/sobre-nos" className="btn btn-ghost mt-6 inline-block px-6 py-3 text-sm">Sobre nós</Link>
       </div>
     </section>
   );

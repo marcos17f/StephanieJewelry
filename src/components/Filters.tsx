@@ -5,7 +5,7 @@ export function Filters({ q }: { q: Query }) {
   return (
     <form method="get" className="mb-8 flex flex-wrap items-end gap-x-6 gap-y-4 border-y border-beige py-4 text-sm">
       <label className="flex items-center gap-2">
-        <input type="checkbox" name="available" value="1" defaultChecked={q.available} className="h-4 w-4 accent-[#a9813f]" />
+        <input type="checkbox" name="available" value="1" defaultChecked={q.available} className="h-4 w-4 accent-gold" />
         Só disponíveis
       </label>
       <label className="flex flex-col gap-1">
@@ -24,7 +24,7 @@ export function Filters({ q }: { q: Query }) {
           <option value="price-desc">Maior preço</option>
         </select>
       </label>
-      <button className="bg-ink px-5 py-2 text-cream hover:bg-gold">Aplicar</button>
+      <button className="btn btn-solid px-5 py-2">Aplicar</button>
     </form>
   );
 }

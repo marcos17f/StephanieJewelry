@@ -10,3 +10,8 @@ export const announcements = [
 ];
 
 export const instagram = "https://www.instagram.com/stephaniejewelry/";
+
+// WhatsApp da loja (+1 754 971-4847), só dígitos, com DDI.
+export const whatsapp = process.env.NEXT_PUBLIC_WHATSAPP ?? "17549714847";
+export const phoneLabel = "+1 (754) 971-4847";
+export const waLink = (text: string) => `https://wa.me/${whatsapp}?text=${encodeURIComponent(text)}`;

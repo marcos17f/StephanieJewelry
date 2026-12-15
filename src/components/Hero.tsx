@@ -10,8 +10,8 @@ export function Hero() {
         <h1 className="mt-4 font-serif text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">Semijoias que eternizam momentos</h1>
         <p className="mx-auto mt-5 max-w-md text-base lg:mx-0">Aço inox, banhadas e à prova d&apos;água, com o carinho de quem ama joias.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
-          <Link href="/collections/all" className="bg-ink px-7 py-3 text-sm tracking-wide text-cream hover:bg-gold">Ver tudo</Link>
-          <Link href="/collections/colares-rivieras" className="border border-ink px-7 py-3 text-sm tracking-wide hover:border-gold hover:text-gold">Rivieras</Link>
+          <Link href="/collections/all" className="btn btn-solid px-7 py-3 text-sm tracking-wide">Ver tudo</Link>
+          <Link href="/collections/colares-rivieras" className="btn btn-ghost px-7 py-3 text-sm tracking-wide">Rivieras</Link>
         </div>
       </div>
       <div className="grid grid-cols-3 gap-3">

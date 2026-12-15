@@ -12,6 +12,13 @@ describe("cartReducer", () => {
     expect(s).toHaveLength(1);
     expect(s[0].quantity).toBe(2);
   });
+  it("adiciona a quantidade pedida e respeita o limite de 99", () => {
+    let s = cartReducer([], { type: "add", line: l("a"), quantity: 3 });
+    expect(s[0].quantity).toBe(3);
+    s = cartReducer(s, { type: "add", line: l("a"), quantity: 500 });
+    expect(s[0].quantity).toBe(99);
+    expect(cartReducer([], { type: "add", line: l("b"), quantity: Number.NaN })[0].quantity).toBe(1);
+  });
   it("remove a linha", () => {
     const s = cartReducer(cartReducer([], { type: "add", line: l("a") }), { type: "remove", variantId: "a" });
     expect(s).toEqual([]);

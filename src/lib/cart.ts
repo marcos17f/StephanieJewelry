@@ -9,7 +9,7 @@ export type Line = {
 };
 
 export type Action =
-  | { type: "add"; line: Omit<Line, "quantity"> }
+  | { type: "add"; line: Omit<Line, "quantity">; quantity?: number }
   | { type: "remove"; variantId: string }
   | { type: "qty"; variantId: string; quantity: number }
   | { type: "load"; lines: Line[] }
@@ -21,9 +21,10 @@ export function cartReducer(state: Line[], a: Action): Line[] {
   switch (a.type) {
     case "add": {
       if (!a.line.available) return state;
+      const n = clamp(a.quantity ?? 1);
       const hit = state.find((l) => l.variantId === a.line.variantId);
-      if (hit) return state.map((l) => (l === hit ? { ...l, quantity: clamp(l.quantity + 1) } : l));
-      return [...state, { ...a.line, quantity: 1 }];
+      if (hit) return state.map((l) => (l === hit ? { ...l, quantity: clamp(l.quantity + n) } : l));
+      return [...state, { ...a.line, quantity: n }];
     }
     case "remove":
       return state.filter((l) => l.variantId !== a.variantId);

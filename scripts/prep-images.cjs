@@ -12,7 +12,7 @@ const ids = [1,2,79,80,35,19,20,21,3,91,37,29,30,31,32,33,34,5,7,8,9,10,22,24,78
   // logo: texto claro sobre preto -> texto preto-quente com transparência
   const { data, info } = await sharp(path.join(dir, files[0])).greyscale().raw().toBuffer({ resolveWithObject: true });
   const rgba = Buffer.alloc(info.width * info.height * 4);
-  for (let p = 0; p < data.length; p++) { rgba[p*4]=0x17; rgba[p*4+1]=0x14; rgba[p*4+2]=0x12; rgba[p*4+3]=data[p]; }
+  for (let p = 0; p < data.length; p++) { rgba[p*4]=0x3f; rgba[p*4+1]=0x1c; rgba[p*4+2]=0x1e; rgba[p*4+3]=data[p]; }
   await sharp(rgba, { raw: { width: info.width, height: info.height, channels: 4 } }).trim().png().toFile("public/media/logo.png");
   console.log("ok", ids.length, info.width, info.height);
 })();

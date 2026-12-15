@@ -3,6 +3,8 @@ import { Cormorant_Garamond, Jost } from "next/font/google";
 import "./globals.css";
 import { Announcement } from "@/components/Announcement";
 import { Header } from "@/components/Header";
+import { WhatsAppChat } from "@/components/WhatsAppChat";
+import { CartDrawer } from "@/components/CartDrawer";
 import { CartProvider } from "@/components/CartProvider";
 import { Footer } from "@/components/Footer";
 
@@ -27,6 +29,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Header />
           <main>{children}</main>
           <Footer />
+          <CartDrawer />
+          <WhatsAppChat />
         </CartProvider>
       </body>
     </html>
